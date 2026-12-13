@@ -1,0 +1,63 @@
+/* responsive.css — mobile-first overrides.
+   Breakpoints: 320–374 small phones · 375–599 phones · 600–819 large phones/iPad mini · 820–1023 tablets · 1024+ desktop · 1600+ large screens */
+
+/* tablets (iPad portrait & small landscape): a real 3-column composition, less overlap */
+@media (min-width:600px) and (max-width:1023px){
+  .wall,.board{grid-template-columns:repeat(6,1fr);gap:26px 14px;padding-inline:14px}
+  .wall .polaroid,.board .polaroid,.wall .polaroid.s3,.board .polaroid.s3{grid-column:span 2;margin-inline:0;margin-top:calc(var(--dy,0)*.4)}
+  .wnote{grid-column:span 2}
+  .polaroid.sc{width:min(260px,40vw)}
+  .stack{height:380px}.stack.scattered{height:560px}
+  .tl-item{padding-right:30px}
+  .rgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .uni{height:clamp(380px,56vh,560px)}
+}
+/* 600–819: two photos per row */
+@media (min-width:600px) and (max-width:819px){
+  .wall,.board{grid-template-columns:repeat(2,1fr)}
+  .wall .polaroid,.board .polaroid,.wall .polaroid.s3,.board .polaroid.s3{grid-column:span 1}.wnote{grid-column:span 2}
+}
+
+/* phones */
+@media (max-width:599px){
+  .wall,.board{grid-template-columns:repeat(2,1fr);gap:22px 14px;padding:22px 4px 36px}
+  .wall .polaroid,.board .polaroid,.wall .polaroid.s3,.board .polaroid.s3{grid-column:span 1;margin:calc(var(--dy,0)*.2) 0 0}
+  .wnote{grid-column:span 2;justify-self:center;width:min(100%,300px)}
+  .board{border-width:7px;padding:26px 10px 40px}
+  .polaroid{rotate:0deg}.polaroid{transform:rotate(calc(var(--r,0deg)*.6))}
+  .tl::before{display:none}
+  .tl-item,.tl-item:nth-child(even){width:100%;margin-left:0;padding:0 0 28px 46px;text-align:left}
+  .tl-item::before,.tl-item:nth-child(even)::before{left:14px;right:auto}.nd,.tl-item:nth-child(even) .nd{left:0;right:auto}
+  .lb-nav{top:auto;bottom:max(12px,env(safe-area-inset-bottom));translate:none}
+  .lb-count{bottom:max(26px,calc(env(safe-area-inset-bottom) + 14px))}
+  .bn{width:44px;height:44px}
+  .booth{gap:4px}
+  .pdisc{width:54px;height:54px}
+  .sec{padding-top:64px;padding-bottom:84px}
+  .uni{height:clamp(330px,58vh,480px)}
+  .ow-lab{font-size:.95rem}
+  .upop{width:min(220px,80%)}
+}
+/* very small phones (iPhone SE 1st gen, 320px): one big photo per row so each photo stays large */
+@media (max-width:374px){
+  .wall,.board{grid-template-columns:1fr;gap:26px 0}
+  .wall .polaroid,.board .polaroid{width:min(100%,260px);justify-self:center}
+  .wnote{grid-column:span 1}
+  .rgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .btn{padding:.75em 1.2em}
+  h1{font-size:clamp(1.8rem,9vw,2.4rem)}
+  .env3d{--ew:min(300px,86vw)}
+  .e-paper{font-size:.78rem}
+  .lockdlg{padding:20px 14px}
+  .bpage{padding-left:52px;padding-right:12px}
+}
+/* desktop & large screens */
+@media (min-width:1600px){:root{--maxw:1280px}html{font-size:18px}}
+@media (min-width:1024px){.owgrid{grid-template-columns:repeat(5,1fr)}.rgrid{grid-template-columns:repeat(5,1fr)}}
+/* short landscape screens (phones turned sideways) */
+@media (max-height:520px) and (orientation:landscape){
+  .sec{min-height:auto;padding-top:56px;padding-bottom:64px}
+  .intro-in{gap:6px}.env3d{--ew:min(260px,46vw)}
+  .uni{height:300px}
+  .lbfig{width:min(88vw,520px,calc((100vh - 110px)/1.22))}
+}

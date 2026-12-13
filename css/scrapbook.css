@@ -1,0 +1,93 @@
+/* scrapbook.css — Polaroids, photo wall / stack / memory board / swipe, timeline, lightbox, photo booth */
+.polaroid{position:relative;margin:0;background:var(--noise),var(--ivory);padding:3.4% 3.4% 0;border-radius:3px;box-shadow:0 1px 1px rgba(117,70,90,.16),0 8px 18px rgba(117,70,90,.22),0 20px 38px rgba(117,70,90,.12);transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.9,.3,1.3),box-shadow .4s;cursor:pointer;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.polaroid .ph{position:relative;aspect-ratio:1;background:var(--soft);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 3px 10px rgba(0,0,0,.12)}
+.polaroid .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.3),transparent 42%);pointer-events:none}
+.polaroid .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.fb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--soft),var(--pink))}.fb .ic{--z:38%;width:38%;height:auto}
+.polaroid figcaption{display:flex;flex-direction:column;justify-content:center;min-height:clamp(48px,9vw,78px);padding:clamp(8px,1.6vw,14px) 4px clamp(10px,1.8vw,18px);font-family:var(--font-hand);color:#8A4F68;font-size:clamp(.95rem,2vw,1.25rem);line-height:1.25}
+.polaroid figcaption small{font-size:.72em;opacity:.7}
+.tape{position:absolute;top:-12px;left:50%;width:34%;height:24px;margin-left:-17%;rotate:-4deg;z-index:2;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 4px,transparent 4px 8px),rgba(248,187,208,.88);box-shadow:0 1px 2px rgba(0,0,0,.12);pointer-events:none}
+.tape.tp1{background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 4px,transparent 4px 8px),rgba(255,236,179,.9)}
+.tape.tp2{background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 4px,transparent 4px 8px),rgba(225,190,231,.9)}
+.tape.tb{top:4px;left:auto;right:-16px;margin:0;width:28%;rotate:38deg}
+.pin{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 30%,#ff9db8,#D94F85 60%,#9c2c58);box-shadow:0 4px 5px rgba(0,0,0,.3)}
+.stk{position:absolute;right:-8px;bottom:12px;width:30px;rotate:12deg;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2));pointer-events:none}.stk .ic{width:100%;height:auto}
+.spk{position:absolute;left:-12px;top:28%;width:24px;opacity:0;scale:.3;transition:opacity .3s,scale .4s cubic-bezier(.3,1.6,.5,1);z-index:3;pointer-events:none}.spk .ic{width:100%;height:auto}
+@media (hover:hover){.polaroid:hover{transform:rotate(calc(var(--r,0deg)*.25)) translateY(-8px) scale(1.04);box-shadow:0 2px 2px rgba(117,70,90,.16),0 16px 30px rgba(117,70,90,.28),0 30px 50px rgba(117,70,90,.14);z-index:6}.polaroid:hover .spk{opacity:1;scale:1;rotate:20deg}}
+.polaroid:focus-visible{transform:rotate(0) translateY(-6px) scale(1.03);z-index:6}.polaroid:focus-visible .spk{opacity:1;scale:1}
+.polaroid:active{transform:rotate(0) scale(.98)}
+
+/* tabs & view switching */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tab{border:2px solid rgba(236,109,154,.35);background:rgba(255,255,255,.85);color:var(--deep);border-radius:999px;padding:.5em 1.1em;min-height:44px;cursor:pointer;transition:background .3s,color .3s,transform .25s cubic-bezier(.3,1.6,.5,1);touch-action:manipulation}
+.tab:hover{transform:translateY(-2px)}.tab.on{background:var(--grad-btn);color:#fff;border-color:transparent}
+.views{width:100%}.view{width:100%}.view.enter{animation:viewIn .7s cubic-bezier(.2,.9,.3,1.1) both}.view.leave{animation:viewOut .26s ease forwards}
+.dots{display:flex;justify-content:center;align-items:center;gap:6px}
+.dots i,.dots .dot{width:10px;height:10px;border-radius:50%;background:rgba(236,109,154,.3);border:0;padding:0;transition:scale .3s,background .3s;position:relative}
+.dots .dot::after{content:"";position:absolute;inset:-9px}.dots i.on,.dots .dot.on{background:var(--deep);scale:1.35}
+
+/* A. photo wall — overlapping editorial scrapbook */
+.wall,.board{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(12,1fr);gap:22px 6px;width:100%;padding:26px 10px 44px;align-items:start;position:relative}
+.wall .polaroid,.board .polaroid{grid-column:span 4;margin-top:var(--dy,0);margin-inline:-1.5%}
+.wall .polaroid.s3,.board .polaroid.s3{grid-column:span 3}
+.wall .polaroid:nth-child(odd),.board .polaroid:nth-child(odd){z-index:2}
+.wnote{position:relative;grid-column:span 2;align-self:center;padding:20px 14px 16px;background:var(--noise),repeating-linear-gradient(transparent 0 26px,rgba(236,109,154,.2) 26px 27px),#FFFDF9;font-family:var(--font-hand);color:#8A4F68;font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:27px;rotate:var(--r);box-shadow:0 6px 14px rgba(117,70,90,.2);z-index:3}
+.wnote .tape{top:-11px}
+.wnote.sticky{background:linear-gradient(135deg,#FFF3A8,#FFE98A);line-height:1.35;padding:22px 14px 18px;border-radius:2px 2px 18px 2px}
+.wnote.sticky .pin{top:-8px}
+.board{background:radial-gradient(rgba(120,70,60,.22) 1.2px,transparent 1.6px) 0 0/11px 11px,radial-gradient(rgba(255,255,255,.4) 1px,transparent 1.4px) 5px 5px/15px 15px,#EBBFB0;border:10px solid #F6D3C6;border-radius:18px;box-shadow:inset 0 0 36px rgba(120,70,60,.25),var(--shadow);padding:34px 18px 52px}
+.view>.dec{z-index:4}
+
+/* B. polaroid stack */
+.stackview{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.stack{position:relative;width:min(100%,320px);height:calc(min(100vw - 36px,320px)*1.18);margin:12px auto;touch-action:pan-y;outline-offset:8px}
+.stack.scattered{width:min(100%,860px);height:min(560px,112vw)}
+.polaroid.sc{position:absolute;left:50%;top:50%;width:min(250px,64vw);margin:0;transform:translate(-50%,-50%) translate(var(--tx,0),var(--ty,0)) rotate(var(--sr,0deg)) scale(var(--ss,1));transition:transform .7s cubic-bezier(.3,1.2,.4,1),opacity .4s}
+.stack.scattered .polaroid.sc{width:min(190px,40vw)}
+.polaroid.sc:hover,.polaroid.sc:active,.polaroid.sc:focus-visible{transform:translate(-50%,-50%) translate(var(--tx,0),var(--ty,0)) rotate(var(--sr,0deg)) scale(var(--ss,1))}
+.polaroid.sc.fly{transform:translate(-50%,-50%) translate(var(--fx),-6%) rotate(24deg);opacity:0}
+
+/* D. swipe carousel */
+.swipeview{display:flex;flex-direction:column;align-items:center;gap:10px}
+.swipe{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:26px max(10vw,18px) 34px;scroll-padding-inline:max(10vw,18px);-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.swipe::-webkit-scrollbar{display:none}
+.polaroid.sl{flex:0 0 min(300px,76vw);scroll-snap-align:center;margin:0}
+
+/* timeline — the line draws itself as each item appears */
+.tl-title{margin-top:clamp(20px,4vw,48px)}
+.tl{position:relative;width:min(760px,100%);padding:10px 0}
+.tl-item{position:relative;width:50%;padding:0 38px 34px 0;text-align:right}
+.tl-item:nth-child(even){margin-left:50%;padding:0 0 34px 38px;text-align:left}
+.tl-item::before{content:"";position:absolute;top:22px;right:-1.5px;width:3px;height:100%;background:repeating-linear-gradient(var(--rose) 0 8px,transparent 8px 14px);transform-origin:50% 0;scale:1 0;transition:scale 1s ease .3s}
+.tl-item:nth-child(even)::before{right:auto;left:-1.5px}.tl-item.in::before{scale:1 1}.tl-item:last-child::before{display:none}
+.nd{position:absolute;top:0;right:-15px;width:30px;height:30px;border-radius:50%;background:#FFF8F0;z-index:1;padding:3px}.tl-item:nth-child(even) .nd{right:auto;left:-15px}
+.nd .ic{width:100%;height:100%;animation:beat 1.8s ease-in-out infinite}
+.tl-item b{display:block;font-family:var(--font-hand);color:var(--deep);font-size:clamp(1.1rem,2.6vw,1.3rem);margin-bottom:2px}
+.tl-item p{display:inline-block;background:#fff;padding:10px 14px;border-radius:14px;box-shadow:var(--shadow-sm);border:var(--border);font-size:clamp(.95rem,2.2vw,1.05rem)}
+
+/* lightbox */
+.lbov.in{background:rgba(60,28,46,.84)}
+.dlg.lbdlg{width:100%;height:100%;max-height:none;overflow:visible;background:none;opacity:1;scale:none;translate:none;transition:none}
+.lb{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.lbfig{width:min(88vw,520px,calc((100vh - 170px)/1.22));width:min(88vw,520px,calc((100dvh - 170px)/1.22));cursor:default}
+.lbfig:hover,.lbfig:active{transform:none;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.lbfig.sl{animation:slideL .4s both}.lbfig.sr{animation:slideR .4s both}
+.lb-nav,.lb-x{position:absolute;border:0;border-radius:50%;width:48px;height:48px;font-size:1.5rem;line-height:1;background:rgba(255,255,255,.92);color:var(--deep);cursor:pointer;z-index:3;box-shadow:var(--shadow-sm);touch-action:manipulation}
+.lb-nav{top:50%;translate:0 -50%}.lb-nav.p{left:max(8px,env(safe-area-inset-left))}.lb-nav.n{right:max(8px,env(safe-area-inset-right))}
+.lb-x{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}
+.lb-count{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;color:#fff;font-family:var(--font-hand);opacity:.9}
+
+/* photo booth */
+.booth{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,28px);width:100%}
+.bn{width:48px;height:48px;padding:0;font-size:1.6rem;border-radius:50%;flex:none}
+.bstage{min-width:0;flex:0 1 480px;display:flex;justify-content:center}
+.frame{position:relative;animation:pop .6s both}.frame.sl{animation:slideL .5s both}.frame.sr{animation:slideR .5s both}
+.cell{overflow:hidden;background:var(--soft);border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15);cursor:pointer;position:relative}
+.cell>img,.cell>.fb{width:100%;height:100%;object-fit:cover;display:block}
+.f-strip{width:min(168px,44vw);padding:12px 10px 16px;background:linear-gradient(180deg,#F8BBD0,#F29BBB);border-radius:6px;box-shadow:var(--shadow);rotate:-2deg}
+.f-strip .cells{display:flex;flex-direction:column;gap:8px}.f-strip .cell{aspect-ratio:4/3}
+.f-grid{width:min(340px,78vw);padding:20px 16px 14px;background:radial-gradient(rgba(236,109,154,.22) 1.5px,transparent 1.8px) 0 0/14px 14px,#FFFDF9;border-radius:18px;border:3px solid #F48FB1;box-shadow:var(--shadow);rotate:1.5deg}
+.f-grid .cells{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f-grid .cell{aspect-ratio:1}
+.ftop{position:absolute;top:-26px;left:50%;width:58px;translate:-50% 0;z-index:2}.ftop .ic{width:100%;height:auto}
+.fcap{font-family:var(--font-hand);color:var(--deep);margin-top:10px;font-size:1.15rem;line-height:1.3}.fcap small{display:block;opacity:.7;font-size:.72em}
+.f-polaroid .big{width:min(340px,78vw)}

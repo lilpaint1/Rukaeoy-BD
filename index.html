@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F8BBD0">
+<title>Rukaoey 💌</title>
+<link rel="icon" href="assets/images/decorations/heart.svg" type="image/svg+xml">
+<!-- Optional online fonts (the site still works offline using fallback fonts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Itim&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/scrapbook.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<!-- Reusable SVG decorations. Colors come from CSS variables --c1 / --c2 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 42C8 31 4 22 4 15a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 7-4 16-20 27z" fill="var(--c1,#EC6D9A)"/><path d="M12 14a6 6 0 0 1 7-3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 48 48"><path d="M24 2c1.5 10 4 18 22 22-18 4-20.5 12-22 22-1.5-10-4-18-22-22C20 20 22.5 12 24 2z" fill="var(--c1,#FFC107)"/></symbol>
+<symbol id="i-flower" viewBox="0 0 48 48"><g fill="var(--c1,#F48FB1)"><circle cx="24" cy="10" r="9"/><circle cx="37.3" cy="19.7" r="9"/><circle cx="32.2" cy="35.3" r="9"/><circle cx="15.8" cy="35.3" r="9"/><circle cx="10.7" cy="19.7" r="9"/></g><circle cx="24" cy="24" r="6.5" fill="var(--c2,#FFE082)"/></symbol>
+<symbol id="i-bow" viewBox="0 0 48 48"><path d="M24 22C15 8 3 10 4 22c1 11 14 12 20 0zM24 22c9-14 21-12 20 0-1 11-14 12-20 0z" fill="var(--c1,#EC6D9A)"/><path d="M22 28l-7 15 7-4 2 5zM26 28l7 15-7-4-2 5z" fill="var(--c1,#EC6D9A)" opacity=".85"/><rect x="19.5" y="17" width="9" height="11" rx="4.5" fill="var(--c2,#D94F85)"/></symbol>
+<symbol id="i-butterfly" viewBox="0 0 48 48"><path d="M24 24C14 4 1 6 4 18c1 5 8 8 20 6zM24 24C34 4 47 6 44 18c-1 5-8 8-20 6z" fill="var(--c1,#F48FB1)"/><path d="M24 26C12 28 4 34 9 42c5 5 13-3 15-16zM24 26c12 2 20 8 15 16-5 5-13-3-15-16z" fill="var(--c1,#F48FB1)" opacity=".8"/><rect x="23" y="12" width="2.4" height="24" rx="1.2" fill="#75465A"/></symbol>
+<symbol id="i-strawberry" viewBox="0 0 48 48"><path d="M24 45C9 37 7 22 11 16c4-5 22-5 26 0 4 6 2 21-13 29z" fill="#E8486E"/><path d="M13 14c4-7 18-7 22 0-7-3-15-3-22 0z" fill="#7BC47F"/><g fill="#FFE9A8"><circle cx="17" cy="24" r="1.4"/><circle cx="25" cy="21" r="1.4"/><circle cx="31" cy="27" r="1.4"/><circle cx="21" cy="31" r="1.4"/><circle cx="27" cy="36" r="1.4"/></g></symbol>
+</defs></svg>
+
+<div id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="layer"></div></div>
+<div id="progress" aria-hidden="true"><i></i></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<section id="intro" class="intro" aria-label="Surprise envelope"></section>
+<main id="book" hidden></main>
+<div id="modal-root"></div>
+<div id="music-root"></div>
+<noscript><p style="padding:40px;text-align:center">Please enable JavaScript to open your letter 💌</p></noscript>
+<!-- Order matters: config first, then the core engine, then the pages -->
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/features.js"></script>
+<script src="js/music.js"></script>
+</body>
+</html>
